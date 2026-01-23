@@ -1,13 +1,9 @@
 @import "tailwindcss";
 
-:root {
+html.dark {
   color-scheme: dark;
 }
 
-.light {
+html.light {
   color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }

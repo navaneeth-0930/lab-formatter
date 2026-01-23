@@ -1,20 +1,19 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 
 export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(
-    localStorage.getItem("theme") !== "light"
+    localStorage.getItem("theme") === "dark"
   );
 
   useEffect(() => {
+    const root = document.documentElement;
     if (isDark) {
-      document.documentElement.classList.remove("light");
-      document.documentElement.classList.add("dark");
+      root.classList.add("dark");
       localStorage.setItem("theme", "dark");
     } else {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.classList.add("light");
+      root.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
   }, [isDark]);
@@ -22,21 +21,19 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setIsDark(!isDark)}
-      className="flex items-center w-20 h-10 rounded-full bg-slate-700 p-1"
-      style={{
-        justifyContent: isDark ? "flex-end" : "flex-start",
-      }}
+      className="flex w-20 h-10 rounded-full bg-slate-300 dark:bg-slate-700 p-1"
+      style={{ justifyContent: isDark ? "flex-end" : "flex-start" }}
     >
       <motion.div
         layout
-        transition={{
-          type: "spring",
-          bounce: 0.25,
-          duration: 0.3,
-        }}
-        className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-yellow-400"
+        transition={{ type: "spring", bounce: 0.3, duration: 0.35 }}
+        className="w-8 h-8 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center"
       >
-        {isDark ? <Moon size={18} /> : <Sun size={18} />}
+        {isDark ? (
+          <Moon size={18} className="text-indigo-300" />
+        ) : (
+          <Sun size={18} className="text-yellow-500" />
+        )}
       </motion.div>
     </button>
   );
